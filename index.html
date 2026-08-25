@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Özür Dilerim ❤️</title>
+
+<style>
+/* =========================
+   TEMEL
+========================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(circle at 15% 15%, #ffdce8, transparent 35%),
+        radial-gradient(circle at 85% 85%, #e5d9ff, transparent 35%),
+        #fff3f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================
+   ARKA PLAN KALPLERİ
+========================= */
+.hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -60px;
+    opacity: 0;
+    animation: heartUp linear forwards;
+}
+
+@keyframes heartUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: .8;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   ANA BEYAZ KART
+========================= */
+.card {
+    width: min(92vw, 650px);
+    height: min(90vh, 720px);
+    background: #ffffff;
+    border-radius: 35px;
+    padding: 30px 25px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 25px 70px rgba(80, 40, 70, .15);
+    position: relative;
+    z-index: 10;
+    animation: appear .7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =========================
+   BAŞLIK VE METİNLER
+========================= */
+.title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ff4f81;
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+.message {
+    width: 95%;
+    min-height: 85px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #2c2c2c;
+    margin-bottom: 5px;
+    text-shadow: 0 1px 2px rgba(255, 71, 126, 0.15);
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+/* =========================
+   BUTON ALANI
+========================= */
+.buttons {
+    width: 100%;
+    min-height: 140px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 20;
+    padding: 10px 0;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* EVET BUTONU */
+#yesBtn {
+    position: relative;
+    width: 180px;
+    height: 70px;
+    background: linear-gradient(135deg, #ff477e, #ff709b);
+    color: white;
+    font-size: 20px;
+    border-radius: 100px;
+    box-shadow: 0 12px 35px rgba(255, 71, 126, .35);
+    z-index: 30;
+    transition: width .45s cubic-bezier(.22,.8,.25,1),
+                height .45s cubic-bezier(.22,.8,.25,1),
+                font-size .35s ease,
+                border-radius .45s ease;
+}
+
+/* HAYIR BUTONU */
+#noBtn {
+    position: relative;
+    width: auto;
+    min-width: 120px;
+    max-width: 85vw;
+    height: auto;
+    min-height: 55px;
+    padding: 12px 24px;
+    background: #ff3b6b;
+    color: white;
+    font-size: 17px;
+    border-radius: 100px;
+    box-shadow: 0 8px 20px rgba(255, 59, 107, .25);
+    z-index: 40;
+    white-space: nowrap;
+    transition: transform .3s ease, opacity .3s ease, background .2s ease;
+}
+
+#noBtn:hover {
+    background: #e92f5d;
+}
+
+/* =========================
+   GIF ALANI
+========================= */
+.gif-container {
+    width: 100%;
+    flex: 1;
+    min-height: 220px;
+    background: #ffffff;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin: 15px 0 10px 0;
+    padding: 10px;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.04);
+}
+
+.gif-container img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+.counter {
+    color: #aaa;
+    font-size: 14px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-bottom: 5px;
+}
+
+/* =========================
+   KUTLAMA EKRANI
+========================= */
+#celebration {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.big-heart {
+    font-size: 120px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.celebration-title {
+    font-size: 55px;
+    color: #ff477e;
+    margin: 20px 0;
+}
+
+.celebration-text {
+    font-size: 21px;
+    line-height: 1.7;
+    color: #555;
+}
+
+.confetti {
+    position: fixed;
+    top: -30px;
+    width: 10px;
+    height: 20px;
+    z-index: 1000;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    from { transform: translateY(0) rotate(0deg); }
+    to { transform: translateY(110vh) rotate(720deg); }
+}
+
+/* =========================
+   MOBİL UYUMLULUK
+========================= */
+@media (max-width: 600px) {
+    .card {
+        width: 94vw;
+        height: 92vh;
+        padding: 20px 15px 15px;
+    }
+    .title {
+        font-size: 26px;
+        margin-bottom: 10px;
+    }
+    .message {
+        font-size: 18px;
+        min-height: 65px;
+    }
+    .buttons {
+        gap: 12px;
+        min-height: 120px;
+    }
+    #yesBtn {
+        width: 140px;
+        height: 55px;
+        font-size: 17px;
+    }
+    #noBtn {
+        padding: 10px 18px;
+        font-size: 15px;
+    }
+    .celebration-title {
+        font-size: 38px;
+    }
+    .celebration-text {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- ANA EKRAN -->
+<div class="card" id="mainScreen">
+    <div class="title">Nisooooo seni kırdığım için gerçekten çok üzgünüm...❤️</div>
+    <div class="message" id="message">Bugün sana sert bi şekilde çıkıştığım için ve</div>
+    
+    <div class="buttons">
+        <button id="yesBtn">Evet ❤️</button>
+        <button id="noBtn">Hayır 😭</button>
+    </div>
+
+    <div class="gif-container">
+        <!-- 1. GIF BURADA YÜKLENİYOR (id="mainGif" EKLENDİ) -->
+        <img id="mainGif" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExYzd0M3kzd3Zrd2JteHd6dW05ZDA0MDA0eHpvamQ4NHo2emc2a2p1bSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9zobjYbj3qNlpqH2WD/giphy.gif" alt="Özür GIF">
+    </div>
+
+    <div class="counter"><span id="counter">0</span> / 6</div>
+</div>
+
+<!-- KUTLAMA EKRANI -->
+<div class="card" id="celebration">
+    <div class="big-heart">❤️</div>
+    <div class="celebration-title">BENİ AFFEDECEĞİNİİİİ BİLİYORDUMM NİSOOOOO</div>
+    <div class="celebration-text">
+        Beni affettiğin için çok teşekkür ederim.❤️<br><br>
+        İyi ki varsın. 💕
+    </div>
+    <div class="gif-container">
+        <img id="celebrationGif" src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDN0anBrYTdkOWdxbWZ3MGt6MHJ2eTdrbXI5aDZ4Njhic21kZmI4dCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/7Hxp3Cz17w0UcTXfx8/giphy.gif" alt="Mutlu GIF">
+    </div>
+</div>
+
+<script>
+/* =========================================================
+   SES DOSYALARI (Dogrudan calisan guvenli linkler eklendi)
+   ========================================================= */
+const noSound = new Audio("https://cdn.freesound.org/previews/274/274178_5123851-lq.mp3");
+const yesSound = new Audio("https://cdn.freesound.org/previews/274/274178_5123851-lq.mp3");
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+const counter = document.getElementById("counter");
+const mainScreen = document.getElementById("mainScreen");
+const celebration = document.getElementById("celebration");
+
+/* ÖZÜR MESAJLARI */
+const messages = [
+    "yanlışlıkla elim no stickerina çarptığı için ve",
+    "sana yarram diye iltifat ettiğim için ve",
+    "kafana ben kadar bişi düşsün dedim diye ve",
+    "kalp atmak yerine görüldü attığım için ve storyne kalp atmadığım için ",
+    "BU YAPTIĞIM TÜM EŞŞEKLİKLER İÇİN ÇOK ÜZGÜNÜM BENİ AFFEDEBİLECEK MİSİN ?🥹 "
+];
+
+/* HAYIR BUTONU YAZILARI */
+const noMessages = [
+    "Hayır 😭",
+    "Emin misin Niso aglarım bak? 🥺",
+    "Bir daha düşünsen olmaz mı Nisoooo? 😢",
+    "Nisoo Gerçekten böyle mi yapacaksın ? 💔",
+    "Son kararın mı gerçekten he niso?  🥹",
+    "Lütfen ama lütfen affet NİSOOO... ❤️"
+];
+
+let stage = 0;
+
+function updateYesButton() {
+    const screenWidth = window.innerWidth;
+    const screenHeight = window.innerHeight;
+
+    /* SON AŞAMA: EKRANI KAPLAYINCA YAZI GÜNCELLENİR */
+    if (stage >= 6) {
+        yesBtn.style.position = "fixed";
+        yesBtn.style.left = "50%";
+        yesBtn.style.top = "50%";
+        yesBtn.style.transform = "translate(-50%, -50%)";
+        yesBtn.style.width = screenWidth + "px";
+        yesBtn.style.height = screenHeight + "px";
+        yesBtn.style.borderRadius = "0";
+        yesBtn.style.fontSize = Math.max(35, Math.min(screenWidth * .09, 70)) + "px";
+        yesBtn.style.zIndex = "100";
+        yesBtn.innerText = "Beni affet ❤️";
+        return;
+    }
+
+    yesBtn.style.position = "relative";
+    yesBtn.style.left = "auto";
+    yesBtn.style.top = "auto";
+    yesBtn.style.transform = "none";
+    yesBtn.style.zIndex = "30";
+    yesBtn.innerText = "Evet ❤️";
+
+    const startWidth = 180;
+    const startHeight = 70;
+    const progress = stage / 6;
+    const eased = 1 - Math.pow(1 - progress, 1.5);
+    const availableWidth = Math.min(window.innerWidth * .72, 500);
+    const maxWidth = Math.max(startWidth, availableWidth);
+    const maxHeight = Math.min(window.innerHeight * .27, 180);
+
+    const width = startWidth + (maxWidth - startWidth) * eased;
+    const height = startHeight + (maxHeight - startHeight) * eased;
+
+    yesBtn.style.width = width + "px";
+    yesBtn.style.height = height + "px";
+    yesBtn.style.fontSize = (20 + eased * 18) + "px";
+    yesBtn.style.borderRadius = Math.min(height / 2, 100) + "px";
+}
+
+function updateNoButton() {
+    if (stage >= 6) {
+        noBtn.style.display = "none";
+        return;
+    }
+
+    const scale = Math.max(0.65, 1 - (stage * 0.06));
+    noBtn.style.transform = `scale(${scale})`;
+}
+
+noBtn.addEventListener("click", function() {
+    /* HAYIR SESİ ÇALMA (Her tıklamada başa sarıp çalar) */
+    noSound.currentTime = 0;
+    noSound.play().catch(function(e) { console.log("Ses engellendi:", e); });
+
+    stage++;
+    if (stage > 6) stage = 6;
+
+    if (stage <= 6) {
+        noBtn.innerText = noMessages[stage - 1];
+    }
+
+    message.style.opacity = "0";
+    message.style.transform = "translateY(10px)";
+
+    setTimeout(function() {
+        message.innerText = messages[stage - 1];
+        message.style.opacity = "1";
+        message.style.transform = "translateY(0)";
+    }, 150);
+
+    counter.innerText = stage;
+    updateYesButton();
+    updateNoButton();
+
+    if (stage >= 6) {
+        message.innerText = "Artık kaçacak yer kalmadı... 🥺❤️";
+        counter.innerText = "TEK SEÇENEK ❤️";
+    }
+});
+
+/* EVET BUTONUNA TIKLANDIĞINDA */
+yesBtn.addEventListener("click", function() {
+    /* EVET SESİ ÇALMA */
+    yesSound.currentTime = 0;
+    yesSound.play().catch(function(e) { console.log("Ses engellendi:", e); });
+
+    // 2. GIF'e geçiş yapılıyor:
+    document.getElementById("mainGif").src = "ikinci_gif.gif";
+
+    mainScreen.style.display = "none";
+    celebration.style.display = "flex";
+    createConfetti();
+
+    for (let i = 0; i < 50; i++) {
+        setTimeout(createHeart, i * 70);
+    }
+});
+
+window.addEventListener("resize", function() {
+    if (stage > 0) {
+        updateYesButton();
+        updateNoButton();
+    }
+});
+
+function createConfetti() {
+    for (let i = 0; i < 200; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = `hsl(${Math.random() * 360}, 90%, 60%)`;
+        c.style.animationDelay = Math.random() * 1.5 + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    const list = ["❤️", "💕", "💗", "💖", "💓", "💘", "🥰"];
+    heart.innerText = list[Math.floor(Math.random() * list.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random() * 35) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 1200);
+
+updateYesButton();
+updateNoButton();
+</script>
+
+</body>
+</html>
