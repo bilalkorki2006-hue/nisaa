@@ -326,8 +326,7 @@ button {
     </div>
 
     <div class="gif-container">
-        <!-- 1. GIF BURADA YÜKLENİYOR (id="mainGif" EKLENDİ) -->
-        <img id="mainGif" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExYzd0M3kzd3Zrd2JteHd6dW05ZDA0MDA0eHpvamQ4NHo2emc2a2p1bSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9zobjYbj3qNlpqH2WD/giphy.gif" alt="Özür GIF">
+        <img id="mainGif" src="gif1.gif" alt="Özür GIF">
     </div>
 
     <div class="counter"><span id="counter">0</span> / 6</div>
@@ -342,16 +341,32 @@ button {
         İyi ki varsın. 💕
     </div>
     <div class="gif-container">
-        <img id="celebrationGif" src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDN0anBrYTdkOWdxbWZ3MGt6MHJ2eTdrbXI5aDZ4Njhic21kZmI4dCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/7Hxp3Cz17w0UcTXfx8/giphy.gif" alt="Mutlu GIF">
+        <img id="celebrationGif" src="gif2.gif" alt="Mutlu GIF">
     </div>
 </div>
 
 <script>
-/* =========================================================
-   SES DOSYALARI (Dogrudan calisan guvenli linkler eklendi)
-   ========================================================= */
-const noSound = new Audio("https://cdn.freesound.org/previews/274/274178_5123851-lq.mp3");
-const yesSound = new Audio("https://cdn.freesound.org/previews/274/274178_5123851-lq.mp3");
+/* SES DOSYALARINI ÖN YÜKLEME (PRELOAD) */
+const noSound = new Audio("hay.mp3");
+const yesSound = new Audio("gel.mp3");
+
+noSound.preload = "auto";
+yesSound.preload = "auto";
+
+// Tarayıcı engelini aşmak için ilk dokunuşta ses motorunu uyandırır
+document.addEventListener("pointerdown", function unlockAudio() {
+    noSound.play().then(() => {
+        noSound.pause();
+        noSound.currentTime = 0;
+    }).catch(() => {});
+    
+    yesSound.play().then(() => {
+        yesSound.pause();
+        yesSound.currentTime = 0;
+    }).catch(() => {});
+    
+    document.removeEventListener("pointerdown", unlockAudio);
+}, { once: true });
 
 const yesBtn = document.getElementById("yesBtn");
 const noBtn = document.getElementById("noBtn");
@@ -385,7 +400,6 @@ function updateYesButton() {
     const screenWidth = window.innerWidth;
     const screenHeight = window.innerHeight;
 
-    /* SON AŞAMA: EKRANI KAPLAYINCA YAZI GÜNCELLENİR */
     if (stage >= 6) {
         yesBtn.style.position = "fixed";
         yesBtn.style.left = "50%";
@@ -435,9 +449,9 @@ function updateNoButton() {
 }
 
 noBtn.addEventListener("click", function() {
-    /* HAYIR SESİ ÇALMA (Her tıklamada başa sarıp çalar) */
+    /* HAYIR SESİ ÇALMA */
     noSound.currentTime = 0;
-    noSound.play().catch(function(e) { console.log("Ses engellendi:", e); });
+    noSound.play().catch(e => console.log("Ses çalma hatasi:", e));
 
     stage++;
     if (stage > 6) stage = 6;
@@ -469,10 +483,7 @@ noBtn.addEventListener("click", function() {
 yesBtn.addEventListener("click", function() {
     /* EVET SESİ ÇALMA */
     yesSound.currentTime = 0;
-    yesSound.play().catch(function(e) { console.log("Ses engellendi:", e); });
-
-    // 2. GIF'e geçiş yapılıyor:
-    document.getElementById("mainGif").src = "ikinci_gif.gif";
+    yesSound.play().catch(e => console.log("Ses çalma hatasi:", e));
 
     mainScreen.style.display = "none";
     celebration.style.display = "flex";
